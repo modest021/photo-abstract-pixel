@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Photo Abstract Pixel · 像素工作台</title>
+  <link rel="icon" href="../assets/brand/icon-small-400.png">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 4-4 3 3 5-6 5 6"/></symbol>
+    <symbol id="compare" viewBox="0 0 24 24"><path d="M12 3v18M8 5H4v14h4m8 0h4V5h-4"/></symbol>
+    <symbol id="pixel" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8v8H3zm11 1h6v6h-6zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5M9 20v-5H4"/></symbol>
+    <symbol id="arrows" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="restore" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="wand" viewBox="0 0 24 24"><path d="M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8Zm9-2v6m-3-3h6M19 16v5m-2.5-2.5h5"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5z"/><path d="m9 12 2 2 4-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header>
+    <h1><img src="../assets/brand/icon-small-400.png" alt="">Photo Abstract Pixel <small>2.0</small></h1>
+    <nav aria-label="文件操作">
+      <button id="guide" class="plain" aria-label="使用指南"><svg><use href="#book"/></svg><span>使用指南</span></button>
+      <button id="open"><svg><use href="#upload"/></svg>导入原图</button>
+      <button id="download" class="primary" disabled><svg><use href="#save"/></svg>导出 PNG</button>
+    </nav>
+  </header>
+  <main>
+    <section class="desk" aria-label="画布与色板">
+      <div class="toolbar">
+        <div class="filename"><span id="name">海岸灯塔</span><span id="sample">示例</span></div>
+        <div class="group" id="views" role="group" aria-label="预览方式">
+          <button value="original" aria-pressed="false"><svg><use href="#photo"/></svg>原图</button>
+          <button value="compare" aria-pressed="true"><svg><use href="#compare"/></svg>对比</button>
+          <button value="pixel" aria-pressed="false"><svg><use href="#pixel"/></svg>像素画</button>
+        </div>
+        <div class="tools">
+          <button id="lines" class="plain icon" title="参考网格" aria-label="参考网格" aria-pressed="false"><svg><use href="#grid"/></svg></button>
+          <button id="focus" class="plain icon" title="专注预览" aria-label="专注预览" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div id="art" data-view="compare">
+          <div id="left"></div>
+          <div id="right">
+            <canvas id="preview" aria-label="像素画预览"></canvas>
+            <canvas id="overlay" hidden aria-hidden="true"></canvas>
+          </div>
+          <div id="divider">
+            <span><svg><use href="#arrows"/></svg></span>
+            <input type="range" id="split" aria-label="原图所占比例" min="0" max="100" value="43">
+          </div>
+        </div>
+        <span id="busy" role="status">正在读取图片…</span>
+      </div>
+      <div class="info">
+        <span id="size"></span>
+        <span id="source"></span>
+      </div>
+      <section class="colors">
+        <div class="row">
+          <h2>画面色板 <small id="count"></small></h2>
+          <span id="colorHint">点击色块改色</span>
+          <button id="undoColor" class="plain" hidden><svg><use href="#restore"/></svg>还原配色</button>
+        </div>
+        <div id="swatches"></div>
+      </section>
+    </section>
+    <aside aria-label="工作台设置">
+      <section>
+        <div class="row">
+          <h2><svg><use href="#tune"/></svg>像素调整</h2>
+          <button class="plain" id="reset" title="还原参数和配色"><svg><use href="#restore"/></svg>重置</button>
+        </div>
+        <div class="setting">
+          <div class="row"><label for="longEdge">网格长边</label><label class="value"><input id="longEdgeNum" type="number" aria-label="网格长边数值" min="32" max="256" value="120">px</label></div>
+          <input id="longEdge" type="range" min="32" max="256" value="120">
+        </div>
+        <div class="setting">
+          <div class="row"><label for="colors">颜色上限</label><label class="value"><input id="colorsNum" type="number" aria-label="颜色上限数值" min="2" max="24" value="14">色</label></div>
+          <input id="colors" type="range" min="2" max="24" value="14">
+        </div>
+        <div class="setting">
+          <div class="row"><label for="contrast">对比度</label><label class="value"><input id="contrastNum" type="number" aria-label="对比度数值" min="-50" max="50" value="0">%</label></div>
+          <input id="contrast" type="range" min="-50" max="50" value="0">
+        </div>
+        <label class="row clean">清理零散像素<input type="checkbox" role="switch" id="smooth" checked></label>
+      </section>
+      <section>
+        <div class="row"><h2>导出倍率</h2><output id="outputSize" aria-live="off"></output></div>
+        <div class="group" id="scales" role="group" aria-label="PNG 导出倍率">
+          <button value="1" aria-pressed="false">1×</button><button value="2" aria-pressed="false">2×</button>
+          <button value="4" aria-pressed="true">4×</button><button value="8" aria-pressed="false">8×</button>
+        </div>
+      </section>
+      <section class="ai">
+        <h2><svg><use href="#wand"/></svg>AI 重绘</h2>
+        <p>把提示词和原图交给 Codex，再导入重绘稿对比、调色。</p>
+        <button id="prompt"><svg><use href="#copy"/></svg>生成重绘提示词</button>
+        <button id="loadDraft"><svg><use href="#add"/></svg>导入重绘稿</button>
+        <div id="draftInfo" hidden><span></span><button id="removeDraft" class="icon plain" aria-label="移除重绘稿，改用原图" title="移除重绘稿，改用原图"><svg><use href="#close"/></svg></button></div>
+      </section>
+      <p class="privacy"><svg><use href="#shield"/></svg>仅在本地处理，不上传图片</p>
+    </aside>
+  </main>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="row"><h2 id="helpTitle">使用指南</h2><button class="plain icon" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <h3>从一张图开始</h3>
+    <p>导入或拖入 PNG、JPEG 或 WebP。原图会替换当前作品。滑动对比线，左边看原图，右边看像素画。按方向键也能调整分界。</p>
+    <h3>调整与导出</h3>
+    <p>网格长边越小，像素块越大。点击色块可替换全图中的对应颜色。1× 保留原生网格，其他倍率会把每一格放大成同色方块。透明区域按半数覆盖取舍。导出始终只含完整像素画。</p>
+    <h3>让 AI 重新组织画面</h3>
+    <p>本地处理只做像素和颜色转换。需要重绘时，复制提示词并在 Codex 中附上原图，再把生成图导入为重绘稿。导入新图片会清除手动配色。刷新页面会回到内置示例。</p>
+  </dialog>
+  <dialog id="brief" aria-labelledby="briefTitle">
+    <div class="row"><h2 id="briefTitle">重绘提示词</h2><button class="plain icon" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <p>复制到 Codex，并附上原图。生成后用「导入重绘稿」与原图对比。</p>
+    <label for="abstract">抽象度</label>
+    <select id="abstract"><option>低，优先保留辨识细节</option><option selected>中，平衡轮廓与细节</option><option>高，合并为大块几何形状</option></select>
+    <label for="keep">保留项（选填）</label>
+    <input type="text" id="keep" placeholder="例如，保留塔顶的灯光和右侧留白">
+    <textarea id="text" readonly rows="6" aria-label="用于 Codex 的提示词"></textarea>
+    <button id="copyPrompt" class="primary"><svg><use href="#copy"/></svg>复制提示词</button>
+    <p id="copyState" role="status"></p>
+  </dialog>
+  <div id="message" role="status" hidden></div>
+  <script src="demo.js"></script>
+  <script src="pixels.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
